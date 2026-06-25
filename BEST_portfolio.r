@@ -58,29 +58,29 @@ cat("Test from:", as.character(index(first(x1$x.test))),
 reg1 = lm(y ~ ., data = x1$IND.train)   # Linear regression model
 
 punto_corte = -0.0095    # Cutoff threshold (negative because strategy works on mean reversion)
-pred.train1 = ifelse(predict(reg1, newdata = x1$IND.train) > punto_corte, 1, 0)
-pred.test1 = ifelse(predict(reg1, newdata = x1$IND.test) > punto_corte, 1, 0)
+pred.train1 = ifelse(predict(reg1, newdata = x1$IND.train) > punto_corte, 1, -1)
+pred.test1 = ifelse(predict(reg1, newdata = x1$IND.test) > punto_corte, 1, -1)
 
 # iShares MSCI South Korea ETF (EWY)
 reg2 = lm(y ~ ., data = x2$IND.train)
 
 punto_corte = 0.01       # Positive cutoff for momentum strategy
-pred.train2 = ifelse(predict(reg2, newdata = x2$IND.train) > punto_corte, 1, 0)
-pred.test2 = ifelse(predict(reg2, newdata = x2$IND.test) > punto_corte, 1, 0)
+pred.train2 = ifelse(predict(reg2, newdata = x2$IND.train) > punto_corte, 1, -1)
+pred.test2 = ifelse(predict(reg2, newdata = x2$IND.test) > punto_corte, 1, -1)
 
 # Vanguard FTSE Emerging Markets ETF (VWO)
 reg3 = lm(y ~ ., data = x3$IND.train)
 
 punto_corte = -0.0072    # Slightly negative cutoff
-pred.train3 = ifelse(predict(reg3, newdata = x3$IND.train) > punto_corte, 1, 0)
-pred.test3 = ifelse(predict(reg3, newdata = x3$IND.test) > punto_corte, 1, 0)
+pred.train3 = ifelse(predict(reg3, newdata = x3$IND.train) > punto_corte, 1, -1)
+pred.test3 = ifelse(predict(reg3, newdata = x3$IND.test) > punto_corte, 1, -1)
 
 # iShares MSCI Canada ETF (EWC)
 reg4 = lm(y ~ ., data = x4$IND.train)
 
 punto_corte = -0.05      # Larger negative cutoff for Canada ETF
-pred.train4 = ifelse(predict(reg4, newdata = x4$IND.train) > punto_corte, 1, 0)
-pred.test4 = ifelse(predict(reg4, newdata = x4$IND.test) > punto_corte, 1, 0)
+pred.train4 = ifelse(predict(reg4, newdata = x4$IND.train) > punto_corte, 1, -1)
+pred.test4 = ifelse(predict(reg4, newdata = x4$IND.test) > punto_corte, 1, -1)
 
 # Uncomment to view the indicator matrix
 # View(x1$IND.train)
@@ -174,3 +174,7 @@ get_trades(a4)
 
 # View final account balance after test period
 get_account(a4)
+
+# View max_drawdown
+drawdown_train = drawdown(a2 , digits=3, top=5)
+drawdown_test = drawdown(a4 , digits=3, top=5)
